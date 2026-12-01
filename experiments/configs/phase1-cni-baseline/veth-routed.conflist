@@ -1,0 +1,14 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "nkb-veth-routed",
+  "plugins": [
+    {
+      "type": "netkit-simple-cni",
+      "mode": "l2",
+      "device": "veth",
+      "gatewayDevice": "nkbgw0",
+      "ipMasq": true,
+      "ipam": { "type": "host-local", "subnet": "10.72.0.0/16", "gateway": "10.72.0.1" }
+    }
+  ]
+}

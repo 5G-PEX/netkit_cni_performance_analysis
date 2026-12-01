@@ -1,0 +1,11 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "nkb-ovs-kernel",
+  "plugins": [
+    {
+      "type": "ovs-simple-cni",
+      "bridge": "nkb-ovs0",
+      "ipam": { "type": "host-local", "subnet": "10.75.0.0/16", "gateway": "10.75.0.1" }
+    }
+  ]
+}

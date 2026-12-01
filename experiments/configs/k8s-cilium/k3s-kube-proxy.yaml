@@ -1,0 +1,6 @@
+# k3s for the netkit-simple-cni arms: no flannel, no policy controller, kube-proxy (iptables) on.
+flannel-backend: none
+disable-network-policy: true
+disable: [traefik, servicelb, metrics-server]
+cluster-cidr: 10.42.0.0/16
+write-kubeconfig-mode: "0644"

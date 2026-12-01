@@ -1,0 +1,10 @@
+# Raw measurements written by the guides, and summary tables written by the
+# notebooks: both belong in netkit_cni_performance_results, under their platform
+experiments/results
+experiments/analysis/output/
+
+# Local overrides of a guide's settings
+experiments/.env.*.local
+
+.ipynb_checkpoints/
+__pycache__/

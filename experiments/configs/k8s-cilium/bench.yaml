@@ -1,0 +1,27 @@
+# The benchmark attachment: two pods whose only job is to own a network
+# namespace (the tools run in it from the host, pinned), and a ClusterIP
+# Service in front of the server.
+apiVersion: v1
+kind: Pod
+metadata: { name: bench-s, labels: { app: bench-s } }
+spec:
+  containers: [{ name: pause, image: "registry.k8s.io/pause:3.10" }]
+  terminationGracePeriodSeconds: 0
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: bench-c, labels: { app: bench-c } }
+spec:
+  containers: [{ name: pause, image: "registry.k8s.io/pause:3.10" }]
+  terminationGracePeriodSeconds: 0
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bench-svc }
+spec:
+  selector: { app: bench-s }
+  ports:
+    - { name: iperf3, port: 5201, targetPort: 5201 }
+    - { name: iperf3-udp, port: 5201, targetPort: 5201, protocol: UDP }   # iperf3 -u data
+    - { name: netperf, port: 12865, targetPort: 12865 }
+    - { name: netperf-data, port: 12866, targetPort: 12866 }

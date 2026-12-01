@@ -1,0 +1,7 @@
+# k3s for the Cilium arms: as above, but kube-proxy off (Cilium replaces it).
+flannel-backend: none
+disable-network-policy: true
+disable-kube-proxy: true
+disable: [traefik, servicelb, metrics-server]
+cluster-cidr: 10.42.0.0/16
+write-kubeconfig-mode: "0644"

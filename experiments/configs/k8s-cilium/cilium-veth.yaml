@@ -1,0 +1,22 @@
+# Cilium 1.20 as recommended for the fastest datapath on one node: kube-proxy
+# replacement (socket LB), native routing, BPF host routing, BPF masquerade.
+# k8sServiceHost is set by the guide (--set k8sServiceHost=<node IP>).
+kubeProxyReplacement: true
+k8sServicePort: 6443
+routingMode: native
+ipv4NativeRoutingCIDR: 10.42.0.0/16
+autoDirectNodeRoutes: true
+bpf:
+  masquerade: true
+  datapathMode: veth
+ipam:
+  mode: cluster-pool
+  operator:
+    clusterPoolIPv4PodCIDRList: ["10.42.0.0/16"]
+cni:
+  confPath: /etc/cni/k3s.d        # k3s's containerd reads this (containerd-cni.toml); never /etc/cni/net.d
+  binPath: /opt/cni/bin
+operator:
+  replicas: 1
+hubble:
+  enabled: false

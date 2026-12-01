@@ -1,0 +1,13 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "nkb-linux-bridge",
+  "plugins": [
+    {
+      "type": "bridge",
+      "bridge": "nkb-br0",
+      "isGateway": true,
+      "ipMasq": true,
+      "ipam": { "type": "host-local", "subnet": "10.74.0.0/16", "gateway": "10.74.0.1" }
+    }
+  ]
+}

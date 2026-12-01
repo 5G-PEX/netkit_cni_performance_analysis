@@ -1,0 +1,15 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "nkb3-netkit-l2-bpf",
+  "plugins": [
+    {
+      "type": "netkit-simple-cni",
+      "mode": "l2",
+      "device": "netkit",
+      "datapath": "bpf",
+      "gatewayDevice": "nkbgw0",
+      "ipMasq": false,
+      "ipam": { "type": "host-local", "subnet": "10.92.0.0/16", "gateway": "10.92.0.1" }
+    }
+  ]
+}

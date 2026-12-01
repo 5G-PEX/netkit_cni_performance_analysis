@@ -1,0 +1,15 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "nkb3-veth-bpf",
+  "plugins": [
+    {
+      "type": "netkit-simple-cni",
+      "mode": "l2",
+      "device": "veth",
+      "datapath": "bpf",
+      "gatewayDevice": "nkbgw0",
+      "ipMasq": false,
+      "ipam": { "type": "host-local", "subnet": "10.93.0.0/16", "gateway": "10.93.0.1" }
+    }
+  ]
+}
